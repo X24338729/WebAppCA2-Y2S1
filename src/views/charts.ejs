@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+    <%- include("partials/nav") %>
+
+    <main class="details">
+        <h2>Charts</h2>
+
+		
+        <div class="chart-box">
+            <h3>Amount stolen per heist (USD)</h3>
+            <canvas id="stolenChart"></canvas>
+        </div>
+		<div class="chart-box">
+            <h3>Robbers by status</h3>
+            <div class="chart-small">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+		<div class="chart-box">
+            <h3>Heists by method</h3>
+            <div class="chart-small">
+                <canvas id="methodChart"></canvas>
+            </div>
+        </div>
+		<div class="chart-box">
+            <h3>Robbers per gang</h3>
+            <canvas id="gangChart"></canvas>
+        </div>
+    </main>
+
+    <!-- Chart.js library, https://www.chartjs.org (MIT license) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <%- include("partials/footer") %>
+</body>
+</html>

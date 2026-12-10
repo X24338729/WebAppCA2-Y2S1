@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+    <%- include("partials/nav") %>
+
+    <main class="details">
+        <a class="back" href="/">&larr; Back to all robbers</a>
+
+		<div id="viewRobber">
+			<div class="profile">
+				<img class="detail-img" src="/images/<%= robber.image %>" alt="<%= robber.name %>">
+				<div class="profile-info">
+					<h2><%= robber.name %></h2>
+					<p class="status status-<%= robber.status.replace(' ', '-') %>"><%= robber.status %></p>
+					<p>Nationality: <%= robber.nationality || "Unknown" %></p>
+					<p>Birth year: <%= robber.birthYear || "Unknown" %></p>
+					<p><%= robber.bio %></p>
+				</div>
+			</div>
+
+			<h3>Gangs</h3>
+			<% if (robber.gangs.length > 0) { %>
+				<ul>
+					<% robber.gangs.forEach(gang => { %>
+						<li><%= gang.name %>: <%= gang.description %></li>
+					<% }) %>
+				</ul>
+			<% } else { %>
+				<p>No known gang.</p>
+			<% } %>
+
+			<h3>Heists</h3>
+			<% if (heists.length > 0) { %>
+				<div class="cards">
+					<% heists.forEach(heist => { %>
+						<article class="card">
+							<h4><%= heist.title %></h4>
+							<span><%= heist.bank.name %>, <%= heist.bank.city %></span>
+							<span>Year: <%= heist.date.getFullYear() %></span>
+							<span>Method: <%= heist.method %></span>
+							<span>Stolen: $<%= heist.amountStolen.toLocaleString("en-US") %></span>
+						</article>
+					<% }) %>
+				</div>
+			<% } else { %>
+				<p>No heists recorded.</p>
+			<% } %>
+			
+			<div class="actions">
+				<button class="button" id="editBtn">Edit robber</button>
+				<button class="button button-danger" id="deleteBtn" data-id="<%= robber._id %>">Delete robber</button>
+			</div>
+		</div>
+		<div id="editRobber" hidden>
+        <h2>Edit robber</h2>
+
+        <form class="form" action="/robbers/<%= robber._id %>" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="<%= robber.name %>" required>
+
+            <label for="nationality">Nationality (optional)</label>
+            <input type="text" id="nationality" name="nationality" value="<%= robber.nationality || "" %>">
+
+            <label for="birthYear">Birth year (optional)</label>
+            <input type="number" id="birthYear" name="birthYear" min="1800" value="<%= robber.birthYear || "" %>">
+
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                <% ["caught", "at large", "deceased", "released", "unknown"].forEach(s => { %>
+                    <option value="<%= s %>" <%= robber.status === s ? "selected" : "" %>><%= s %></option>
+                <% }) %>
+            </select>
+
+            <label for="image">Image file name (from public/images)</label>
+            <input type="text" id="image" name="image" value="<%= robber.image %>">
+
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" rows="6" required><%= robber.bio %></textarea>
+
+            <button class="button">Save robber</button>
+            <button class="button" type="button" id="cancelBtn">Cancel</button>
+        </form>
+    </div>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

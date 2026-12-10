@@ -1,0 +1,28 @@
+<html lang="en">
+<%- include("partials/head.ejs") %>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+
+	<main class="details">
+
+		<% if (heists.length > 0) { %>
+			<div class="cards">
+				<% heists.forEach((heist) => { %>
+					<article class="card">
+						<h3><%= heist.title %></h3>
+						<span><%= heist.bank.name %>, <%= heist.bank.city %></span>
+						<p>Year: <%= heist.date ? heist.date.getFullYear() : "Unknown" %></p>
+						<p>Method: <%= heist.method || "Unknown" %></p>
+						<p>Stolen: $<%= heist.amountStolen.toLocaleString() %></p>
+						<small>Gang: <%= heist.gang ? heist.gang.name : "None" %></small>
+					</article>
+				<% }) %>
+			</div>
+		<% } else { %>
+			<p>No heists yet.</p>
+		<% } %>
+	</main>
+	<%- include("partials/footer") %>
+</body>
+</html>

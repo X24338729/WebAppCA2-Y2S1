@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+    <%- include("partials/nav") %>
+
+    <div class="banner">
+        <h1>Most wanted: bank robbers</h1>
+        <p>Real bank heists and the people behind them</p>
+    </div>
+
+    <% if (robbers.length > 0) { %>
+        <div class="cards">
+            <% robbers.forEach(robber => { %>
+                <a class="card-link" href="/robbers/<%= robber._id %>">
+                    <article class="card">
+						<img class="cardimg" src="/images/<%= robber.image %>" alt="<%= robber.name %>">
+                        <h3><%= robber.name %></h3>
+                        <span><%= robber.nationality || "Unknown nationality" %></span>
+                        <small>Status: <%= robber.status %></small>
+                    </article>
+                </a>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p>Sorry, there are no robbers yet...</p>
+    <% } %>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

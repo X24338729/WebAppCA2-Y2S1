@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+<body>
+    <%- include("partials/nav") %>
+
+    <main class="form">
+        <h2>Report a robber</h2>
+
+        <form action="/robbers" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="nationality">Nationality (optional)</label>
+            <input type="text" id="nationality" name="nationality">
+
+            <label for="birthYear">Birth year (optional)</label>
+            <input type="number" id="birthYear" name="birthYear" min="1800">
+
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                <option value="caught">Caught</option>
+                <option value="at large">At large</option>
+                <option value="deceased">Deceased</option>
+                <option value="released">Released</option>
+                <option value="unknown">Unknown</option>
+            </select>
+
+            <label for="image">Image file name (optional, from public/images)</label>
+            <input type="text" id="image" name="image" placeholder="e.g. amil-dinsio.png">
+
+            <label for="bio">What is known about this person?</label>
+			<textarea id="bio" name="bio" rows="6" required></textarea>
+
+			<button class="button">Submit report</button>
+        </form>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

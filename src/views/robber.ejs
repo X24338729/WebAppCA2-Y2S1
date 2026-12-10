@@ -9,7 +9,9 @@
 
 		<div id="viewRobber">
 			<div class="profile">
-				<img class="detail-img" src="/images/<%= robber.image %>" alt="<%= robber.name %>">
+				<div class="img-wrap">
+					<img class="detail-img" src="/images/<%= robber.image %>" alt="<%= robber.name %>" onerror="this.onerror=null; this.src='/images/placeholder.png'">
+				</div>
 				<div class="profile-info">
 					<h2><%= robber.name %></h2>
 					<p class="status status-<%= robber.status.replace(' ', '-') %>"><%= robber.status %></p>

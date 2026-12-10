@@ -14,8 +14,10 @@
             <% robbers.forEach(robber => { %>
                 <a class="card-link" href="/robbers/<%= robber._id %>">
                     <article class="card">
-						<img class="cardimg" src="/images/<%= robber.image %>" alt="<%= robber.name %>">
-                        <h3><%= robber.name %></h3>
+						<div class="img-wrap">
+							<img class="cardimg" src="/images/<%= robber.image %>" alt="<%= robber.name %>" onerror="this.onerror=null; this.src='/images/placeholder.png'">
+                        </div>
+						<h3><%= robber.name %></h3>
                         <span><%= robber.nationality || "Unknown nationality" %></span>
                         <small>Status: <%= robber.status %></small>
                     </article>
